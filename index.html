@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f7f7f7;
+        }
+
+        .container {
+            text-align: center;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        #qr-code {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            width: 80%;
+            font-size: 16px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }        
+        a {
+            padding: 10px 20px;
+            background-color: #000500;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            text-decoration: none;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #777;
+        }
+
+        #download-button {
+            background-color: #008CBA;
+        }
+
+        #download-button:hover {
+            background-color: #007bb5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>QR Code Generator</h1>
+    <input type="text" id="data-input" placeholder="Enter URL, number, or text">
+    <button onclick="generateQRCode()">Generate QR Code</button>
+
+    <div id="qr-code"></div>
+    <button id="download-button" style="display:none;" onclick="downloadQRCode()">Download QR Code</button>
+
+    <div class="footer">
+         <a href="https://bayazidsarour.com/">Visit My website</a>
+
+         <h6>Made By Bayazid Sarour</h6>
+        
+    </div>
+</div>
+
+<script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+<script>
+    let qrCode;
+
+    function generateQRCode() {
+        const data = document.getElementById('data-input').value;
+
+        // If there's already a QR code, remove it
+        document.getElementById('qr-code').innerHTML = "";
+
+        if (data.trim() === "") {
+            alert("Please enter some text, a URL, or a number.");
+            return;
+        }
+
+        // Generate the QR code
+        qrCode = new QRCode(document.getElementById("qr-code"), {
+            text: data,
+            width: 200,
+            height: 200
+        });
+
+        // Show the download button after QR code is generated
+        document.getElementById("download-button").style.display = "inline-block";
+    }
+
+    function downloadQRCode() {
+        const canvas = document.querySelector("canvas");
+
+        if (!canvas) {
+            alert("No QR Code to download.");
+            return;
+        }
+
+        // Generate the image URL (PNG format by default)
+        const imageUrl = canvas.toDataURL("image/png");
+
+        // Create a link element to trigger the download
+        const link = document.createElement("a");
+        link.href = imageUrl;
+        link.download = "qrcode.png"; // Default download filename
+        link.click();
+    }
+</script>
+
+</body>
+</html>
